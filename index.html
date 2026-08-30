@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Marchandise - HADJ BAKIR BK</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #1a2d4a;
+            --primary-dark: #0d1f3c;
+            --primary-light: #2c4a7c;
+            --accent: #f1c40f;
+            --accent-dark: #d4ac0d;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --bg: #f0f2f5;
+            --card: #ffffff;
+            --text: #2c3e50;
+            --text-light: #7f8c8d;
+            --border: #e1e8ed;
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+            padding: 50px 20px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(241,196,15,0.1) 0%, transparent 70%);
+            animation: shimmer 15s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 25px;
+            z-index: 1;
+        }
+
+        .logo-pulse {
+            width: 180px;
+            height: 180px;
+            background: var(--card);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 0 0 0 rgba(241, 196, 15, 0.7);
+            animation: pulse-logo 2s infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes pulse-logo {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(241, 196, 15, 0.7); }
+            50% { transform: scale(1); box-shadow: 0 0 0 20px rgba(241, 196, 15, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(241, 196, 15, 0); }
+        }
+
+        .logo-img {
+            width: 160px;
+            height: 160px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        .badge-24h {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--accent);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            border: 3px solid var(--card);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .badge-24h .number {
+            font-size: 18px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .badge-24h .text {
+            font-size: 8px;
+            line-height: 1;
+            text-align: center;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-subtitle {
+            color: #a0c4e8;
+            font-size: 16px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .header-title {
+            color: white;
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .header-name {
+            color: var(--accent);
+            font-size: 32px;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+        }
+
+        .header-tagline {
+            color: #b0c8e0;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .feature-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.1);
+            padding: 15px 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--primary-dark);
+        }
+
+        .feature-text {
+            color: white;
+            font-size: 13px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .warning-stripe {
+            height: 25px;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--accent),
+                var(--accent) 15px,
+                #1a1a1a 15px,
+                #1a1a1a 30px
+            );
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .main-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            padding-bottom: 100px;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--accent);
+        }
+
+        .section-title i {
+            color: var(--accent);
+            font-size: 28px;
+        }
+
+        .form-container {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .form-group label .required {
+            color: var(--danger);
+            margin-left: 3px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            background: #fafbfc;
+            transition: all 0.3s;
+            direction: rtl;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(44, 74, 124, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-group select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%232c3e50' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: left 18px center;
+            padding-left: 45px;
+            cursor: pointer;
+        }
+
+        .truck-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .truck-option {
+            position: relative;
+        }
+
+        .truck-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .truck-option label {
+            display: block;
+            padding: 18px 15px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-light);
+            transition: all 0.3s;
+            background: #fafbfc;
+        }
+
+        .truck-option input[type="radio"]:checked + label {
+            border-color: var(--primary-light);
+            background: linear-gradient(135deg, #e8f0fe, #d4e4fc);
+            color: var(--primary);
+            box-shadow: 0 4px 15px rgba(44, 74, 124, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .yesno-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .yesno-option {
+            position: relative;
+        }
+
+        .yesno-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .yesno-option label {
+            display: block;
+            padding: 15px;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-light);
+            transition: all 0.3s;
+            background: #fafbfc;
+        }
+
+        .yesno-option input[type="radio"]:checked + label {
+            border-color: var(--primary-light);
+            background: linear-gradient(135deg, #e8f0fe, #d4e4fc);
+            color: var(--primary);
+        }
+
+        .image-upload {
+            border: 3px dashed var(--border);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            background: #fafbfc;
+            transition: all 0.3s;
+        }
+
+        .image-upload:hover {
+            border-color: var(--primary-light);
+            background: #f0f7ff;
+        }
+
+        .image-upload input[type="file"] {
+            display: none;
+        }
+
+        .image-preview {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: var(--primary-dark);
+            border: none;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            margin-top: 20px;
+            box-shadow: 0 8px 20px rgba(241, 196, 15, 0.4);
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(241, 196, 15, 0.5);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Floating Buttons */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9998;
+        }
+
+        .float-btn {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .float-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .float-btn.whatsapp {
+            background: #25d366;
+            animation: pulse-whatsapp 2s infinite, float-move 3s ease-in-out infinite;
+        }
+
+        .float-btn.phone {
+            background: #3498db;
+            animation: pulse-phone 2s infinite, float-move 3s ease-in-out infinite 0.5s;
+        }
+
+        @keyframes pulse-whatsapp {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        @keyframes pulse-phone {
+            0% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0.7); }
+            50% { box-shadow: 0 0 0 20px rgba(52, 152, 219, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(52, 152, 219, 0); }
+        }
+
+        @keyframes float-move {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float-btn.whatsapp:hover {
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.5);
+        }
+
+        .float-btn.phone:hover {
+            box-shadow: 0 12px 35px rgba(52, 152, 219, 0.5);
+        }
+
+        .float-btn .tooltip {
+            position: absolute;
+            right: 75px;
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .float-btn:hover .tooltip {
+            opacity: 1;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-light);
+            font-size: 13px;
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+
+        .footer-brand {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .dev-trigger {
+            margin-top: 15px;
+            font-size: 11px;
+            color: #b0c4d8;
+            user-select: none;
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: default;
+            transition: color 0.3s;
+        }
+
+        .dev-trigger:hover {
+            color: var(--primary-light);
+        }
+
+        .toast {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-150px);
+            background: var(--success);
+            color: white;
+            padding: 18px 35px;
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            z-index: 10000;
+            transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.error {
+            background: var(--danger);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(13, 31, 60, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .modal-header i {
+            font-size: 60px;
+            color: var(--primary-light);
+            margin-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            font-size: 26px;
+            margin-bottom: 8px;
+        }
+
+        .modal-header p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--text-light);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #f0f2f5;
+            color: var(--danger);
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+            margin-top: 15px;
+        }
+
+        .modal-btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .modal-btn.secondary {
+            background: #f0f2f5;
+            color: var(--text);
+            margin-top: 12px;
+        }
+
+        .modal-btn.secondary:hover {
+            background: #e0e4e8;
+        }
+
+        .modal-btn.danger {
+            background: var(--danger);
+        }
+
+        .modal-btn.danger:hover {
+            background: #c0392b;
+        }
+
+        .admin-panel {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 35px 25px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .admin-header i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .admin-header h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 18px;
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            background: white;
+            padding: 8px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+        }
+
+        .admin-tab {
+            flex: 1;
+            min-width: 120px;
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            color: var(--text-light);
+            transition: all 0.3s;
+        }
+
+        .admin-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .admin-tab:hover:not(.active) {
+            background: #f0f2f5;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .admin-truck-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .admin-truck-item {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .admin-truck-item:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateX(-5px);
+        }
+
+        .admin-truck-info {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .admin-truck-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #e8f0fe, #d4e4fc);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .admin-truck-details h4 {
+            font-size: 17px;
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .admin-truck-details span {
+            font-size: 13px;
+            color: var(--text-light);
+            display: block;
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .status-badge.available {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-badge.busy {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .status-dot.available { background: var(--success); }
+        .status-dot.busy { background: var(--danger); }
+
+        .admin-truck-actions {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+        }
+
+        .admin-action-btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .btn-toggle {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .btn-toggle:hover {
+            background: #bbdefb;
+        }
+
+        .btn-delete {
+            background: #ffebee;
+            color: var(--danger);
+        }
+
+        .btn-delete:hover {
+            background: #ffcdd2;
+        }
+
+        .add-truck-form {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 25px;
+        }
+
+        .add-truck-form h3 {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--warning);
+        }
+
+        .order-card.confirmed::before {
+            background: var(--success);
+        }
+
+        .order-card.completed::before {
+            background: var(--primary);
+        }
+
+        .order-card:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .order-id {
+            font-weight: 900;
+            color: var(--primary);
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .order-status-badge {
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .order-status-badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .order-status-badge.confirmed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .order-status-badge.completed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .order-date {
+            color: var(--text-light);
+            font-size: 13px;
+            background: #f0f2f5;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .order-detail {
+            font-size: 14px;
+            color: var(--text);
+            margin-bottom: 8px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .order-detail strong {
+            color: var(--primary);
+            min-width: 120px;
+            font-weight: 700;
+        }
+
+        .order-detail .phone-actions {
+            display: flex;
+            gap: 8px;
+            margin-right: auto;
+        }
+
+        .phone-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+        }
+
+        .phone-btn.call {
+            background: #3498db;
+            color: white;
+        }
+
+        .phone-btn.call:hover {
+            background: #2980b9;
+        }
+
+        .phone-btn.whatsapp {
+            background: #25d366;
+            color: white;
+        }
+
+        .phone-btn.whatsapp:hover {
+            background: #128c7e;
+        }
+
+        .phone-btn.copy {
+            background: #95a5a6;
+            color: white;
+        }
+
+        .phone-btn.copy:hover {
+            background: #7f8c8d;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+        }
+
+        .order-action-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .btn-view {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .btn-view:hover {
+            background: #bbdefb;
+        }
+
+        .btn-confirm {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .btn-confirm:hover {
+            background: #c3e6cb;
+        }
+
+        .btn-complete {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .btn-complete:hover {
+            background: #bee5eb;
+        }
+
+        .btn-delete-order {
+            background: #ffebee;
+            color: var(--danger);
+        }
+
+        .btn-delete-order:hover {
+            background: #ffcdd2;
+        }
+
+        .no-orders {
+            text-align: center;
+            color: var(--text-light);
+            padding: 60px 30px;
+            font-size: 16px;
+            background: white;
+            border-radius: 16px;
+            border: 3px dashed var(--border);
+        }
+
+        .no-orders i {
+            font-size: 60px;
+            margin-bottom: 15px;
+            opacity: 0.4;
+            display: block;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 18px;
+            background: white;
+            color: var(--danger);
+            border: 2px solid var(--danger);
+            border-radius: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s;
+            margin-top: 25px;
+        }
+
+        .logout-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .header { padding: 35px 15px 30px; }
+            .logo-pulse { width: 140px; height: 140px; }
+            .logo-img { width: 120px; height: 120px; }
+            .badge-24h { width: 45px; height: 45px; }
+            .badge-24h .number { font-size: 15px; }
+            .badge-24h .text { font-size: 7px; }
+            .header-name { font-size: 24px; }
+            .header-title { font-size: 22px; }
+            .features { gap: 15px; }
+            .feature-item { padding: 12px 15px; }
+            .main-content { padding: 25px 15px; padding-bottom: 100px; }
+            .form-container { padding: 25px 20px; }
+            .form-row { grid-template-columns: 1fr; }
+            .truck-options { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+            .admin-truck-item { flex-direction: column; text-align: center; gap: 15px; }
+            .admin-truck-actions { width: 100%; flex-direction: row; }
+            .admin-action-btn { flex: 1; }
+            .modal { padding: 30px 25px; }
+            .order-actions { flex-direction: column; }
+            .order-action-btn { width: 100%; }
+            .phone-actions { flex-direction: column; }
+            .contact-info { flex-direction: column; gap: 10px; }
+            .floating-buttons { bottom: 20px; left: 20px; }
+            .float-btn { width: 55px; height: 55px; font-size: 26px; }
+        }
+
+        @media (max-width: 480px) {
+            .header-name { font-size: 20px; }
+            .section-title { font-size: 20px; }
+            .yesno-options { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary-light); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+    </style>
+</head>
+<body>
+
+    <div class="toast" id="toast"></div>
+
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal">
+            <button class="modal-close" onclick="closeLoginModal()">×</button>
+            <div class="modal-header">
+                <i class="fas fa-lock"></i>
+                <h2>لوحة الإدارة</h2>
+                <p>أدخل كلمة المرور للدخول إلى النظام</p>
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="adminPasswordInput" placeholder="••••••••" onkeypress="if(event.key==='Enter')adminLogin()">
+            </div>
+            <button class="modal-btn" onclick="adminLogin()">دخول</button>
+            <button class="modal-btn secondary" onclick="closeLoginModal()">إلغاء</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="orderDetailModal">
+        <div class="modal" style="max-width: 550px;">
+            <button class="modal-close" onclick="closeOrderDetail()">×</button>
+            <div class="modal-header">
+                <i class="fas fa-clipboard-list"></i>
+                <h2>تفاصيل الطلب</h2>
+            </div>
+            <div id="orderDetailContent"></div>
+            <button class="modal-btn secondary" onclick="closeOrderDetail()">إغلاق</button>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-pulse">
+                <img src="Logo.jpg" alt="Logo" class="logo-img">
+            </div>
+            <div class="badge-24h">
+                <span class="number">24</span>
+                <span class="text">ساعة<br>خدمة</span>
+            </div>
+        </div>
+        <div class="header-content">
+            <div class="header-subtitle">نقل بضائع بين الولايات</div>
+            <div class="header-title">Transport Marchandise</div>
+            <div class="header-name">HADJ BAKIR BK</div>
+            <div class="header-tagline">شاحناتنا في خدمتكم</div>
+            <div class="features">
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="feature-text">جميع<br>الولايات</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-box"></i></div>
+                    <div class="feature-text">كل أنواع<br>البضائع</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div class="feature-text">أمان<br>مضمون</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <div class="feature-text">سريع<br>وفعال</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <div class="warning-stripe"></div>
+
+    <div class="main-content">
+        <div class="section-title">
+            <i class="fas fa-clipboard-list"></i>
+            طلب نقل بضائع بين الولايات
+        </div>
+
+        <div class="form-container">
+            <form id="orderForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span class="required">*</span> الاسم واللقب</label>
+                        <input type="text" id="fullName" required placeholder="أدخل الاسم الكامل">
+                    </div>
+                    <div class="form-group">
+                        <label><span class="required">*</span> رقم الهاتف</label>
+                        <input type="tel" id="phone" required placeholder="05XXXXXXXX" pattern="0[5-7][0-9]{8}">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span class="required">*</span> ولاية التحميل</label>
+                        <select id="pickupWilaya" required onchange="updateMunicipalities('pickup')"><option value="">اختر الولاية</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="required">*</span> بلدية التحميل</label>
+                        <select id="pickupMunicipality" required disabled><option value="">اختر الولاية أولاً</option></select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span class="required">*</span> ولاية الوصول</label>
+                        <select id="deliveryWilaya" required onchange="updateMunicipalities('delivery')"><option value="">اختر الولاية</option></select>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="required">*</span> بلدية الوصول</label>
+                        <select id="deliveryMunicipality" required disabled><option value="">اختر الولاية أولاً</option></select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label><span class="required">*</span> تاريخ النقل المطلوب</label>
+                        <input type="date" id="transportDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="required">*</span> نوع البضاعة</label>
+                        <input type="text" id="goodsType" required placeholder="مثال: مواد بناء، أثاث...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>الوزن التقريبي (طن)</label>
+                    <input type="number" id="goodsWeight" min="0.1" step="0.1" placeholder="0.0">
+                </div>
+
+                <div class="form-group">
+                    <label>هل تحتاج إلى خدمة التحميل والتفريغ؟</label>
+                    <div class="yesno-options">
+                        <div class="yesno-option">
+                            <input type="radio" name="loadingService" id="loadingYes" value="نعم">
+                            <label for="loadingYes">نعم</label>
+                        </div>
+                        <div class="yesno-option">
+                            <input type="radio" name="loadingService" id="loadingNo" value="لا" checked>
+                            <label for="loadingNo">لا</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>معلومات إضافية</label>
+                    <textarea id="additionalInfo" placeholder="أي معلومات إضافية تود ذكرها..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>صورة للبضاعة (اختياري)</label>
+                    <div class="image-upload" onclick="document.getElementById('goodsImage').click()">
+                        <input type="file" id="goodsImage" accept="image/*" onchange="previewImage(this)">
+                        <i class="fas fa-camera" style="font-size: 40px; color: var(--primary-light); margin-bottom: 10px;"></i>
+                        <div style="color: var(--text-light); font-size: 14px;">اضغط هنا لإضافة صورة</div>
+                        <img class="image-preview" id="imagePreview">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> إرسال طلب النقل
+                </button>
+            </form>
+        </div>
+
+        <div class="admin-panel" id="adminPanel">
+            <div class="admin-header">
+                <i class="fas fa-cog"></i>
+                <h2>لوحة تحكم الإدارة</h2>
+                <p>نظام إدارة Transport Marchandise - HADJ BAKIR BK</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-value" id="statOrders">0</div>
+                    <div class="stat-label">الطلبات الجديدة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-value" id="statConfirmed">0</div>
+                    <div class="stat-label">الطلبات المؤكدة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✔️</div>
+                    <div class="stat-value" id="statCompleted">0</div>
+                    <div class="stat-label">الطلبات المكتملة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"></div>
+                    <div class="stat-value" id="statTrucks">0</div>
+                    <div class="stat-label">الشاحنات</div>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button class="admin-tab active" onclick="switchTab('orders')"><i class="fas fa-clipboard-list"></i> الطلبات الجديدة</button>
+                <button class="admin-tab" onclick="switchTab('confirmed')"><i class="fas fa-check-circle"></i> المؤكدة</button>
+                <button class="admin-tab" onclick="switchTab('completed')"><i class="fas fa-archive"></i> السجل</button>
+                <button class="admin-tab" onclick="switchTab('trucks')"><i class="fas fa-truck"></i> الشاحنات</button>
+                <button class="admin-tab" onclick="switchTab('settings')"><i class="fas fa-cog"></i> الإعدادات</button>
+            </div>
+
+            <div class="tab-content active" id="tab-orders">
+                <div class="section-title">
+                    <i class="fas fa-clipboard-list"></i>
+                    الطلبات الجديدة
+                </div>
+                <div id="newOrdersList">
+                    <div class="no-orders">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        جاري التحميل...
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-confirmed">
+                <div class="section-title">
+                    <i class="fas fa-check-circle"></i>
+                    الطلبات المؤكدة
+                </div>
+                <div id="confirmedOrdersList">
+                    <div class="no-orders">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        جاري التحميل...
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-completed">
+                <div class="section-title">
+                    <i class="fas fa-archive"></i>
+                    السجل - الطلبات المكتملة
+                </div>
+                <div id="completedOrdersList">
+                    <div class="no-orders">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        جاري التحميل...
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="tab-trucks">
+                <div class="add-truck-form">
+                    <h3><i class="fas fa-plus-circle"></i> إضافة شاحنة جديدة</h3>
+                    <div class="form-row">
+                        <div class="form-group" style="margin-bottom:0">
+                            <label>اسم الشاحنة</label>
+                            <input type="text" id="newTruckLabel" placeholder="مثال: الشاحنة 3">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0">
+                            <label>الوزن / السعة</label>
+                            <input type="text" id="newTruckWeight" placeholder="مثال: 15 طن">
+                        </div>
+                    </div>
+                    <button class="modal-btn" onclick="addNewTruck()" style="margin-top:15px">
+                        <i class="fas fa-plus"></i> إضافة الشاحنة
+                    </button>
+                </div>
+                <div class="section-title">
+                    <i class="fas fa-truck-moving"></i>
+                    الشاحنات المسجلة
+                </div>
+                <div class="admin-truck-list" id="adminTruckList"></div>
+            </div>
+
+            <div class="tab-content" id="tab-settings">
+                <div class="section-title">
+                    <i class="fas fa-sliders-h"></i>
+                    الإعدادات
+                </div>
+                <div class="form-container">
+                    <div class="form-group">
+                        <label>تغيير كلمة المرور</label>
+                        <input type="password" id="newPassword" placeholder="كلمة المرور الجديدة">
+                    </div>
+                    <div class="form-group">
+                        <label>تأكيد كلمة المرور</label>
+                        <input type="password" id="confirmPassword" placeholder="أعد إدخال كلمة المرور">
+                    </div>
+                    <button class="modal-btn" onclick="changePassword()">
+                        <i class="fas fa-save"></i> حفظ كلمة المرور الجديدة
+                    </button>
+                    <div class="form-group" style="margin-top: 30px;">
+                        <label style="color: var(--danger);"><i class="fas fa-exclamation-triangle"></i> إدارة البيانات</label>
+                        <p style="font-size: 13px; color: var(--text-light); margin: 10px 0;">يمكنك تصدير جميع الطلبات</p>
+                        <button class="modal-btn secondary" onclick="exportOrders()" style="margin-top: 10px;">
+                            <i class="fas fa-download"></i> تصدير الطلبات (JSON)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="logout-btn" onclick="adminLogout()">
+                <i class="fas fa-sign-out-alt"></i> تسجيل الخروج من الإدارة
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Buttons -->
+    <div class="floating-buttons">
+        <a href="https://wa.me/213652394175" target="_blank" class="float-btn whatsapp" title="واتساب">
+            <i class="fab fa-whatsapp"></i>
+            <span class="tooltip">واتساب: 0652394175</span>
+        </a>
+        <a href="tel:0799966021" class="float-btn phone" title="اتصال">
+            <i class="fas fa-phone"></i>
+            <span class="tooltip">اتصال: 0799966021</span>
+        </a>
+    </div>
+
+    <div class="footer">
+        <div class="footer-brand">Transport Marchandise - HADJ BAKIR BK</div>
+        <div class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-phone" style="color: #3498db; font-size: 20px;"></i>
+                <span>0799966021</span>
+            </div>
+            <div class="contact-item">
+                <i class="fab fa-whatsapp" style="color: #25d366; font-size: 24px;"></i>
+                <span>0652394175</span>
+            </div>
+        </div>
+        <div>جميع الحقوق محفوظة © 2026</div>
+        <div class="dev-trigger" id="devTrigger">Developed by Salah Daddi</div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-analytics-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDk5B2nTEl8Eb5rwVu4-lEu2HlIkthPhn0",
+            authDomain: "tour-8e705.firebaseapp.com",
+            databaseURL: "https://tour-8e705-default-rtdb.firebaseio.com",
+            projectId: "tour-8e705",
+            storageBucket: "tour-8e705.firebasestorage.app",
+            messagingSenderId: "889314775764",
+            appId: "1:889314775764:web:ca55ee471c493c0e792141",
+            measurementId: "G-H1EWJFMJT3"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        const DEFAULT_PASSWORD = 'Bekli2003';
+        let adminPassword = localStorage.getItem('adminPassword') || DEFAULT_PASSWORD;
+        
+        let trucks = {};
+        let orders = [];
+        let completedOrders = [];
+        let selectedTruck = '';
+        let isAdmin = false;
+        let devClickCount = 0;
+        let devClickTimer = null;
+        let trucksInitialized = false;
+
+        const wilayas = ['أدرار','تمنراست','الجزائر','وهران','قسنطينة','غرداية','العلمة'];
+
+        const municipalitiesData = {
+            'أدرار': ['أدرار','تامنطيت','تيميمون','رقان','أولف','تسابيت','زاوية كنتة','أقبلي','تيت','شروين','فنوغيل','بودة','أولاد أحمد تيمي'],
+            'تمنراست': ['تمنراست','أبلسة','إدلس','تازروك','عين قزام','تين زاوتين'],
+            'الجزائر': ['الجزائر','سيدي امحمد','القصبة','باب الواد','بلوزداد','الحامة','الأبيار','بئر مراد رايس','بئر الخادم','الحراش','برج الكيفان','بابا حسن','الدار البيضاء','برج الكيفان','المحمدية','الرويبة','الرغاية','عين طاية','برج البحري','المحمدية'],
+            'وهران': ['وهران','ارزيو','بئر الجير','سيدي الشحمي','قديل','بوسفر','حاسي بن عقبة','السانية','بئر الجير','سيدي بن يابكا','مسرغين','عين الترك','العنصر','بوفاتيس','بوفاطيس','الكرمة','طفراوي','البرية','بن فريحة'],
+            'قسنطينة': ['قسنطينة','الخروج','عين السمارة','زيغود يوسف','بن زياد','الحامة بوزيان','ديدوش مراد','ابن زياد','حامة بوزيان','عين عبيد','أولاد رحمون','مسعود بوجريو','إبن زياد'],
+            'غرداية': ['غرداية','متليلي','المنيعة','بريان','زلفانة','القرارة','بنورة','ضاية بن ضحوة','العطف','سبسب','المنيعة'],
+            'العلمة': ['العلمة','بني ورتيلان','بني عزيز','بني لحسن','الماين','بلاعة','الرحية','تاشودة','حمام قرقور','أولاد تبان','قنزات','تلة']
+        };
+
+        function initializeDefaultTrucks() {
+            if (trucksInitialized) return;
+            trucksInitialized = true;
+            
+            database.ref('trucks').once('value').then((snapshot) => {
+                if (!snapshot.exists() || Object.keys(snapshot.val() || {}).length === 0) {
+                    const defaultTrucks = {
+                        'truck_10ton': { id: 'truck_10ton', label: 'شاحنة 10 طن', weight: '10 طن', status: 'available' },
+                        'truck_3ton': { id: 'truck_3ton', label: 'شاحنة 3 طن', weight: '3 طن', status: 'available' }
+                    };
+                    return database.ref('trucks').set(defaultTrucks);
+                }
+            }).then(() => {
+                console.log('Default trucks initialized');
+            }).catch(err => {
+                console.error('Error initializing trucks:', err);
+            });
+        }
+
+        function loadData() {
+            database.ref('trucks').on('value', (snapshot) => {
+                const data = snapshot.val();
+                trucks = data || {};
+                if (isAdmin) {
+                    renderAdminTrucks();
+                    updateStats();
+                }
+            }, (error) => {
+                console.error("Error loading trucks:", error);
+            });
+
+            database.ref('orders').on('value', (snapshot) => {
+                const data = snapshot.val();
+                orders = data ? Object.values(data).map(order => ({...order})) : [];
+                if (isAdmin) {
+                    renderAllOrders();
+                    updateStats();
+                }
+            });
+
+            database.ref('completedOrders').on('value', (snapshot) => {
+                const data = snapshot.val();
+                completedOrders = data ? Object.values(data).map(order => ({...order})) : [];
+                if (isAdmin) {
+                    renderCompletedOrders();
+                    updateStats();
+                }
+            });
+        }
+
+        function init() {
+            populateWilayas();
+            setMinDate();
+            setupDevTrigger();
+            initializeDefaultTrucks();
+            loadData();
+        }
+
+        function setMinDate() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('transportDate').setAttribute('min', today);
+        }
+
+        function populateWilayas() {
+            const selects = [document.getElementById('pickupWilaya'), document.getElementById('deliveryWilaya')];
+            selects.forEach(select => {
+                select.innerHTML = '<option value="">اختر الولاية</option>';
+                wilayas.forEach((w, i) => {
+                    const opt = document.createElement('option');
+                    opt.value = w;
+                    opt.textContent = `${i + 1} - ${w}`;
+                    select.appendChild(opt);
+                });
+            });
+        }
+
+        function updateMunicipalities(type) {
+            const wilayaSelect = document.getElementById(type + 'Wilaya');
+            const munSelect = document.getElementById(type + 'Municipality');
+            const selectedWilaya = wilayaSelect.value;
+
+            munSelect.innerHTML = '<option value="">اختر البلدية</option>';
+            
+            if (selectedWilaya && municipalitiesData[selectedWilaya]) {
+                munSelect.disabled = false;
+                municipalitiesData[selectedWilaya].forEach(m => {
+                    const opt = document.createElement('option');
+                    opt.value = m;
+                    opt.textContent = m;
+                    munSelect.appendChild(opt);
+                });
+            } else {
+                munSelect.disabled = true;
+                munSelect.innerHTML = '<option value="">اختر الولاية أولاً</option>';
+            }
+        }
+
+        function setupDevTrigger() {
+            const trigger = document.getElementById('devTrigger');
+            
+            const handleTrigger = () => {
+                devClickCount++;
+                clearTimeout(devClickTimer);
+                if (devClickCount >= 3) {
+                    devClickCount = 0;
+                    openLoginModal();
+                } else {
+                    devClickTimer = setTimeout(() => { devClickCount = 0; }, 800);
+                }
+            };
+
+            trigger.addEventListener('click', handleTrigger);
+            
+            let pressTimer;
+            const startPress = () => { pressTimer = setTimeout(openLoginModal, 1500); };
+            const endPress = () => clearTimeout(pressTimer);
+            
+            trigger.addEventListener('mousedown', startPress);
+            trigger.addEventListener('mouseup', endPress);
+            trigger.addEventListener('mouseleave', endPress);
+            trigger.addEventListener('touchstart', (e) => { e.preventDefault(); startPress(); });
+            trigger.addEventListener('touchend', endPress);
+        }
+
+        function renderAdminTrucks() {
+            const list = document.getElementById('adminTruckList');
+            list.innerHTML = '';
+            const truckEntries = Object.entries(trucks);
+            
+            if (truckEntries.length === 0) {
+                list.innerHTML = '<div class="no-orders"><i class="fas fa-truck"></i>لا توجد شاحنات مسجلة</div>';
+                return;
+            }
+            
+            truckEntries.forEach(([id, t]) => {
+                const avail = t.status === 'available';
+                list.innerHTML += `
+                    <div class="admin-truck-item">
+                        <div class="admin-truck-info">
+                            <div class="admin-truck-icon">🚛</div>
+                            <div class="admin-truck-details">
+                                <h4>${t.label}</h4>
+                                <span>${t.weight}</span>
+                                <span class="status-badge ${t.status}">
+                                    <span class="status-dot ${t.status}"></span>
+                                    ${avail ? 'متاحة' : 'مشغولة'}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="admin-truck-actions">
+                            <button class="admin-action-btn btn-toggle" onclick="toggleTruckStatus('${id}')">
+                                <i class="fas fa-exchange-alt"></i> ${avail ? 'تعيين مشغولة' : 'تعيين متاحة'}
+                            </button>
+                            <button class="admin-action-btn btn-delete" onclick="deleteTruck('${id}')">
+                                <i class="fas fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </div>`;
+            });
+        }
+
+        function addNewTruck() {
+            const label = document.getElementById('newTruckLabel').value.trim();
+            const weight = document.getElementById('newTruckWeight').value.trim();
+            
+            if (!label || !weight) { 
+                showToast('يرجى ملء جميع الحقول', true); 
+                return; 
+            }
+            
+            const id = 'truck_' + Math.random().toString(36).substring(2, 10);
+            const newTruck = { 
+                id: id, 
+                label: label, 
+                weight: weight, 
+                status: 'available' 
+            };
+            
+            database.ref('trucks/' + id).set(newTruck)
+                .then(() => {
+                    document.getElementById('newTruckLabel').value = '';
+                    document.getElementById('newTruckWeight').value = '';
+                    showToast('✅ تمت إضافة الشاحنة بنجاح');
+                    if (isAdmin) {
+                        renderAdminTrucks();
+                        updateStats();
+                    }
+                })
+                .catch(err => {
+                    console.error("Error adding truck:", err);
+                    showToast('حدث خطأ: ' + err.message, true);
+                });
+        }
+
+        function deleteTruck(id) {
+            if (!confirm('هل أنت متأكد من حذف هذه الشاحنة؟')) return;
+            database.ref('trucks/' + id).remove()
+                .then(() => {
+                    if (selectedTruck === id) selectedTruck = '';
+                    showToast('تم حذف الشاحنة');
+                })
+                .catch(err => {
+                    showToast('حدث خطأ: ' + err.message, true);
+                });
+        }
+
+        function toggleTruckStatus(id) {
+            const newStatus = trucks[id].status === 'available' ? 'busy' : 'available';
+            database.ref('trucks/' + id + '/status').set(newStatus)
+                .then(() => {
+                    showToast(newStatus === 'available' ? 'تم تعيين الشاحنة كـ "متاحة"' : 'تم تعيين الشاحنة كـ "مشغولة"');
+                })
+                .catch(err => {
+                    showToast('حدث خطأ: ' + err.message, true);
+                });
+        }
+
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.add('active');
+            document.getElementById('adminPasswordInput').value = '';
+            setTimeout(() => document.getElementById('adminPasswordInput').focus(), 300);
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.remove('active');
+        }
+
+        function adminLogin() {
+            const pwd = document.getElementById('adminPasswordInput').value;
+            if (pwd === adminPassword) {
+                isAdmin = true;
+                closeLoginModal();
+                document.getElementById('adminPanel').classList.add('active');
+                renderAdminTrucks();
+                renderAllOrders();
+                updateStats();
+                showToast('✅ تم تسجيل الدخول بنجاح');
+                setTimeout(() => {
+                    document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+                }, 300);
+            } else {
+                showToast('❌ كلمة المرور غير صحيحة', true);
+                document.getElementById('adminPasswordInput').value = '';
+            }
+        }
+
+        function adminLogout() {
+            isAdmin = false;
+            document.getElementById('adminPanel').classList.remove('active');
+            showToast('تم تسجيل الخروج');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            event.target.closest('.admin-tab').classList.add('active');
+            document.getElementById('tab-' + tabName).classList.add('active');
+        }
+
+        function updateStats() {
+            const newOrders = orders.filter(o => o.status === 'pending').length;
+            const confirmedOrdersCount = orders.filter(o => o.status === 'confirmed').length;
+            document.getElementById('statOrders').textContent = newOrders;
+            document.getElementById('statConfirmed').textContent = confirmedOrdersCount;
+            document.getElementById('statCompleted').textContent = completedOrders.length;
+            document.getElementById('statTrucks').textContent = Object.keys(trucks).length;
+        }
+
+        function renderAllOrders() {
+            renderNewOrders();
+            renderConfirmedOrders();
+            renderCompletedOrders();
+        }
+
+        function renderNewOrders() {
+            const list = document.getElementById('newOrdersList');
+            const newOrders = orders.filter(o => o.status === 'pending');
+            
+            if (newOrders.length === 0) {
+                list.innerHTML = '<div class="no-orders"><i class="fas fa-inbox"></i>لا توجد طلبات جديدة</div>';
+                return;
+            }
+            
+            list.innerHTML = '';
+            newOrders.forEach((order) => {
+                const index = orders.indexOf(order);
+                list.innerHTML += createOrderCard(order, index, 'pending');
+            });
+        }
+
+        function renderConfirmedOrders() {
+            const list = document.getElementById('confirmedOrdersList');
+            const confirmedOrdersList = orders.filter(o => o.status === 'confirmed');
+            
+            if (confirmedOrdersList.length === 0) {
+                list.innerHTML = '<div class="no-orders"><i class="fas fa-inbox"></i>لا توجد طلبات مؤكدة</div>';
+                return;
+            }
+            
+            list.innerHTML = '';
+            confirmedOrdersList.forEach((order) => {
+                const index = orders.indexOf(order);
+                list.innerHTML += createOrderCard(order, index, 'confirmed');
+            });
+        }
+
+        function renderCompletedOrders() {
+            const list = document.getElementById('completedOrdersList');
+            
+            if (completedOrders.length === 0) {
+                list.innerHTML = '<div class="no-orders"><i class="fas fa-inbox"></i>لا توجد طلبات مكتملة</div>';
+                return;
+            }
+            
+            list.innerHTML = '';
+            completedOrders.forEach((order, index) => {
+                list.innerHTML += createCompletedOrderCard(order, index);
+            });
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('✅ تم نسخ الرقم');
+            }).catch(err => {
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('✅ تم نسخ الرقم');
+            });
+        }
+
+        function createOrderCard(order, index, status) {
+            const statusClass = status === 'pending' ? 'pending' : 'confirmed';
+            const statusText = status === 'pending' ? 'جديد' : 'مؤكد';
+            const phone = order.phone || '';
+            const cleanPhone = phone.replace(/\D/g, '');
+            const whatsappLink = `https://wa.me/213${cleanPhone.substring(1)}`;
+            const telLink = `tel:${phone}`;
+            
+            return `
+                <div class="order-card ${statusClass}">
+                    <div class="order-header">
+                        <span class="order-id"><i class="fas fa-hashtag"></i>طلب #${index + 1}</span>
+                        <span class="order-status-badge ${statusClass}">${statusText}</span>
+                        <span class="order-date"><i class="fas fa-calendar"></i> ${order.date}</span>
+                    </div>
+                    <div class="order-detail">
+                        <strong><i class="fas fa-user"></i> الاسم:</strong> 
+                        <span>${order.fullName}</span>
+                    </div>
+                    <div class="order-detail">
+                        <strong><i class="fas fa-phone"></i> الهاتف:</strong> 
+                        <span>${order.phone}</span>
+                        <div class="phone-actions">
+                            <a href="${telLink}" class="phone-btn call" title="اتصال">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                            <a href="${whatsappLink}" target="_blank" class="phone-btn whatsapp" title="واتساب">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <button class="phone-btn copy" onclick="copyToClipboard('${order.phone}')" title="نسخ">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="order-detail"><strong><i class="fas fa-map-marker-alt"></i> التحميل:</strong> ${order.pickupWilaya} - ${order.pickupMun}</div>
+                    <div class="order-detail"><strong><i class="fas fa-flag-checkered"></i> الوصول:</strong> ${order.deliveryWilaya} - ${order.deliveryMun}</div>
+                    <div class="order-detail"><strong><i class="fas fa-box"></i> البضاعة:</strong> ${order.goodsType}</div>
+                    ${order.weight ? `<div class="order-detail"><strong><i class="fas fa-weight-hanging"></i> الوزن:</strong> ${order.weight} طن</div>` : ''}
+                    <div class="order-actions">
+                        <button class="order-action-btn btn-view" onclick="viewOrder(${index})">
+                            <i class="fas fa-eye"></i> عرض التفاصيل
+                        </button>
+                        ${status === 'pending' ? `
+                        <button class="order-action-btn btn-confirm" onclick="confirmOrder('${order.id}')">
+                            <i class="fas fa-check"></i> تأكيد الطلب
+                        </button>` : `
+                        <button class="order-action-btn btn-complete" onclick="completeOrder('${order.id}')">
+                            <i class="fas fa-check-double"></i> إكمال الطلب
+                        </button>`}
+                        <button class="order-action-btn btn-delete-order" onclick="deleteOrder('${order.id}')">
+                            <i class="fas fa-trash"></i> حذف
+                        </button>
+                    </div>
+                </div>`;
+        }
+
+        function createCompletedOrderCard(order, index) {
+            const phone = order.phone || '';
+            const cleanPhone = phone.replace(/\D/g, '');
+            const whatsappLink = `https://wa.me/213${cleanPhone.substring(1)}`;
+            const telLink = `tel:${phone}`;
+            
+            return `
+                <div class="order-card completed">
+                    <div class="order-header">
+                        <span class="order-id"><i class="fas fa-hashtag"></i>طلب #${index + 1}</span>
+                        <span class="order-status-badge completed">مكتمل</span>
+                        <span class="order-date"><i class="fas fa-calendar"></i> ${order.completedDate}</span>
+                    </div>
+                    <div class="order-detail">
+                        <strong><i class="fas fa-user"></i> الاسم:</strong> 
+                        <span>${order.fullName}</span>
+                    </div>
+                    <div class="order-detail">
+                        <strong><i class="fas fa-phone"></i> الهاتف:</strong> 
+                        <span>${order.phone}</span>
+                        <div class="phone-actions">
+                            <a href="${telLink}" class="phone-btn call" title="اتصال">
+                                <i class="fas fa-phone"></i>
+                            </a>
+                            <a href="${whatsappLink}" target="_blank" class="phone-btn whatsapp" title="واتساب">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                            <button class="phone-btn copy" onclick="copyToClipboard('${order.phone}')" title="نسخ">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="order-detail"><strong><i class="fas fa-map-marker-alt"></i> التحميل:</strong> ${order.pickupWilaya} - ${order.pickupMun}</div>
+                    <div class="order-detail"><strong><i class="fas fa-flag-checkered"></i> الوصول:</strong> ${order.deliveryWilaya} - ${order.deliveryMun}</div>
+                    <div class="order-detail"><strong><i class="fas fa-box"></i> البضاعة:</strong> ${order.goodsType}</div>
+                    ${order.weight ? `<div class="order-detail"><strong><i class="fas fa-weight-hanging"></i> الوزن:</strong> ${order.weight} طن</div>` : ''}
+                    <div class="order-actions">
+                        <button class="order-action-btn btn-view" onclick="viewCompletedOrder(${index})">
+                            <i class="fas fa-eye"></i> عرض التفاصيل
+                        </button>
+                        <button class="order-action-btn btn-delete-order" onclick="deleteCompletedOrder('${order.id}')">
+                            <i class="fas fa-trash"></i> حذف من السجل
+                        </button>
+                    </div>
+                </div>`;
+        }
+
+        function confirmOrder(orderId) {
+            if (!confirm('هل تريد تأكيد هذا الطلب؟')) return;
+            database.ref('orders/' + orderId + '/status').set('confirmed')
+                .then(() => {
+                    return database.ref('orders/' + orderId + '/confirmedDate').set(new Date().toLocaleString('ar-DZ'));
+                })
+                .then(() => {
+                    showToast('✅ تم تأكيد الطلب بنجاح');
+                })
+                .catch(err => {
+                    showToast('حدث خطأ: ' + err.message, true);
+                });
+        }
+
+        function completeOrder(orderId) {
+            if (!confirm('هل تريد نقل هذا الطلب إلى السجل كطلب مكتمل؟')) return;
+            
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+            
+            const completedOrder = {
+                ...order,
+                status: 'completed',
+                completedDate: new Date().toLocaleString('ar-DZ')
+            };
+            
+            database.ref('completedOrders/' + orderId).set(completedOrder)
+                .then(() => {
+                    return database.ref('orders/' + orderId).remove();
+                })
+                .then(() => {
+                    showToast('✅ تم نقل الطلب إلى السجل');
+                })
+                .catch(err => {
+                    showToast('حدث خطأ: ' + err.message, true);
+                });
+        }
+
+        function viewOrder(index) {
+            const o = orders[index];
+            const phone = o.phone || '';
+            const cleanPhone = phone.replace(/\D/g, '');
+            const whatsappLink = `https://wa.me/213${cleanPhone.substring(1)}`;
+            const telLink = `tel:${phone}`;
+            
+            document.getElementById('orderDetailContent').innerHTML = `
+                <div style="display:grid;gap:12px;">
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">رقم الطلب</span><span style="color:var(--primary);font-weight:700;">#${index+1}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">الحالة</span><span class="order-status-badge ${o.status}" style="display:inline-block">${o.status==='pending'?'جديد':o.status==='confirmed'?'مؤكد':'مكتمل'}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">التاريخ والوقت</span><span style="color:var(--primary);font-weight:700;">${o.date} ${o.time||''}</span></div>
+                    ${o.confirmedDate ? `<div style="display:flex;justify-content:space-between;padding:12px 15px;background:#d4edda;border-radius:8px;"><span style="color:#155724;font-weight:600;">تاريخ التأكيد</span><span style="color:#155724;font-weight:700;">${o.confirmedDate}</span></div>` : ''}
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">الاسم واللقب</span><span style="color:var(--primary);font-weight:700;">${o.fullName}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;">
+                        <span style="color:var(--text-light);font-weight:600;">رقم الهاتف</span>
+                        <div style="display:flex;gap:8px;align-items:center;">
+                            <span style="color:var(--primary);font-weight:700;">${o.phone}</span>
+                            <a href="${telLink}" style="padding:4px 8px;background:#3498db;color:white;border-radius:4px;text-decoration:none;font-size:12px;"><i class="fas fa-phone"></i></a>
+                            <a href="${whatsappLink}" target="_blank" style="padding:4px 8px;background:#25d366;color:white;border-radius:4px;text-decoration:none;font-size:12px;"><i class="fab fa-whatsapp"></i></a>
+                            <button onclick="copyToClipboard('${o.phone}')" style="padding:4px 8px;background:#95a5a6;color:white;border:none;border-radius:4px;cursor:pointer;font-size:12px;"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">ولاية التحميل</span><span style="color:var(--primary);font-weight:700;">${o.pickupWilaya}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">بلدية التحميل</span><span style="color:var(--primary);font-weight:700;">${o.pickupMun}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">ولاية الوصول</span><span style="color:var(--primary);font-weight:700;">${o.deliveryWilaya}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">بلدية الوصول</span><span style="color:var(--primary);font-weight:700;">${o.deliveryMun}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">تاريخ النقل</span><span style="color:var(--primary);font-weight:700;">${o.transportDate}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">نوع البضاعة</span><span style="color:var(--primary);font-weight:700;">${o.goodsType}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">الوزن</span><span style="color:var(--primary);font-weight:700;">${o.weight||'غير محدد'} طن</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">تحميل/تفريغ</span><span style="color:var(--primary);font-weight:700;">${o.loadingService}</span></div>
+                    ${o.additionalInfo?`<div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">ملاحظات</span><span style="color:var(--primary);font-weight:700;">${o.additionalInfo}</span></div>`:''}
+                </div>
+            `;
+            document.getElementById('orderDetailModal').classList.add('active');
+        }
+
+        function viewCompletedOrder(index) {
+            const o = completedOrders[index];
+            const phone = o.phone || '';
+            const cleanPhone = phone.replace(/\D/g, '');
+            const whatsappLink = `https://wa.me/213${cleanPhone.substring(1)}`;
+            const telLink = `tel:${phone}`;
+            
+            document.getElementById('orderDetailContent').innerHTML = `
+                <div style="display:grid;gap:12px;">
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">رقم الطلب في السجل</span><span style="color:var(--primary);font-weight:700;">#${index+1}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#d1ecf1;border-radius:8px;"><span style="color:#0c5460;font-weight:600;">الحالة</span><span class="order-status-badge completed" style="display:inline-block">مكتمل</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">تاريخ الإكمال</span><span style="color:var(--primary);font-weight:700;">${o.completedDate}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">الاسم واللقب</span><span style="color:var(--primary);font-weight:700;">${o.fullName}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;">
+                        <span style="color:var(--text-light);font-weight:600;">رقم الهاتف</span>
+                        <div style="display:flex;gap:8px;align-items:center;">
+                            <span style="color:var(--primary);font-weight:700;">${o.phone}</span>
+                            <a href="${telLink}" style="padding:4px 8px;background:#3498db;color:white;border-radius:4px;text-decoration:none;font-size:12px;"><i class="fas fa-phone"></i></a>
+                            <a href="${whatsappLink}" target="_blank" style="padding:4px 8px;background:#25d366;color:white;border-radius:4px;text-decoration:none;font-size:12px;"><i class="fab fa-whatsapp"></i></a>
+                            <button onclick="copyToClipboard('${o.phone}')" style="padding:4px 8px;background:#95a5a6;color:white;border:none;border-radius:4px;cursor:pointer;font-size:12px;"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">ولاية التحميل</span><span style="color:var(--primary);font-weight:700;">${o.pickupWilaya}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">بلدية التحميل</span><span style="color:var(--primary);font-weight:700;">${o.pickupMun}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">ولاية الوصول</span><span style="color:var(--primary);font-weight:700;">${o.deliveryWilaya}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">بلدية الوصول</span><span style="color:var(--primary);font-weight:700;">${o.deliveryMun}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">تاريخ النقل</span><span style="color:var(--primary);font-weight:700;">${o.transportDate}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">نوع البضاعة</span><span style="color:var(--primary);font-weight:700;">${o.goodsType}</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">الوزن</span><span style="color:var(--primary);font-weight:700;">${o.weight||'غير محدد'} طن</span></div>
+                    <div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">تحميل/تفريغ</span><span style="color:var(--primary);font-weight:700;">${o.loadingService}</span></div>
+                    ${o.additionalInfo?`<div style="display:flex;justify-content:space-between;padding:12px 15px;background:#f8f9fa;border-radius:8px;"><span style="color:var(--text-light);font-weight:600;">ملاحظات</span><span style="color:var(--primary);font-weight:700;">${o.additionalInfo}</span></div>`:''}
+                </div>
+            `;
+            document.getElementById('orderDetailModal').classList.add('active');
+        }
+
+        function closeOrderDetail() {
+            document.getElementById('orderDetailModal').classList.remove('active');
+        }
+
+        function deleteOrder(orderId) {
+            if (confirm('هل أنت متأكد من حذف هذا الطلب؟')) {
+                database.ref('orders/' + orderId).remove()
+                    .then(() => {
+                        showToast('تم حذف الطلب');
+                    })
+                    .catch(err => {
+                        showToast('حدث خطأ: ' + err.message, true);
+                    });
+            }
+        }
+
+        function deleteCompletedOrder(orderId) {
+            if (confirm('هل أنت متأكد من حذف هذا الطلب من السجل؟')) {
+                database.ref('completedOrders/' + orderId).remove()
+                    .then(() => {
+                        showToast('تم حذف الطلب من السجل');
+                    })
+                    .catch(err => {
+                        showToast('حدث خطأ: ' + err.message, true);
+                    });
+            }
+        }
+
+        function exportOrders() {
+            const allData = {
+                orders: orders,
+                completedOrders: completedOrders,
+                trucks: trucks,
+                exportDate: new Date().toLocaleString('ar-DZ')
+            };
+            if (!orders.length && !completedOrders.length) { showToast('لا توجد طلبات للتصدير', true); return; }
+            const dataStr = JSON.stringify(allData, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `all_orders_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم تصدير الطلبات بنجاح');
+        }
+
+        function changePassword() {
+            const n = document.getElementById('newPassword').value;
+            const c = document.getElementById('confirmPassword').value;
+            if (!n || !c) { showToast('يرجى ملء جميع الحقول', true); return; }
+            if (n.length < 4) { showToast('كلمة المرور يجب أن تكون 4 أحرف على الأقل', true); return; }
+            if (n !== c) { showToast('كلمتا المرور غير متطابقتين', true); return; }
+            adminPassword = n;
+            localStorage.setItem('adminPassword', adminPassword);
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+            showToast('✅ تم تغيير كلمة المرور بنجاح');
+        }
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="loading"></span> جاري الإرسال...';
+
+            const newOrderRef = database.ref('orders').push();
+            const orderId = newOrderRef.key;
+
+            const order = {
+                id: orderId,
+                fullName: document.getElementById('fullName').value.trim(),
+                phone: document.getElementById('phone').value.trim(),
+                pickupWilaya: document.getElementById('pickupWilaya').value,
+                pickupMun: document.getElementById('pickupMunicipality').value,
+                deliveryWilaya: document.getElementById('deliveryWilaya').value,
+                deliveryMun: document.getElementById('deliveryMunicipality').value,
+                transportDate: document.getElementById('transportDate').value,
+                goodsType: document.getElementById('goodsType').value.trim(),
+                weight: document.getElementById('goodsWeight').value,
+                loadingService: document.querySelector('input[name="loadingService"]:checked').value,
+                additionalInfo: document.getElementById('additionalInfo').value.trim(),
+                date: new Date().toLocaleDateString('ar-DZ'),
+                time: new Date().toLocaleTimeString('ar-DZ', {hour:'2-digit',minute:'2-digit'}),
+                status: 'pending'
+            };
+
+            newOrderRef.set(order)
+                .then(() => {
+                    showToast('✅ تم إرسال طلب النقل بنجاح! سنقوم بالتواصل معك قريباً');
+                    this.reset();
+                    document.getElementById('imagePreview').style.display = 'none';
+                    document.getElementById('imagePreview').src = '';
+                    document.getElementById('pickupMunicipality').disabled = true;
+                    document.getElementById('deliveryMunicipality').disabled = true;
+                    document.getElementById('pickupMunicipality').innerHTML = '<option value="">اختر الولاية أولاً</option>';
+                    document.getElementById('deliveryMunicipality').innerHTML = '<option value="">اختر الولاية أولاً</option>';
+                })
+                .catch(err => {
+                    showToast('حدث خطأ: ' + err.message, true);
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> إرسال طلب النقل';
+                });
+        });
+
+        function previewImage(input) {
+            const p = document.getElementById('imagePreview');
+            if (input.files && input.files[0]) {
+                const r = new FileReader();
+                r.onload = e => { p.src = e.target.result; p.style.display = 'block'; };
+                r.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function showToast(msg, err = false) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast' + (err ? ' error' : '');
+            setTimeout(() => t.classList.add('show'), 10);
+            setTimeout(() => t.classList.remove('show'), 3500);
+        }
+
+        document.querySelectorAll('.modal-overlay').forEach(o => {
+            o.addEventListener('click', function(e) {
+                if (e.target === this) this.classList.remove('active');
+            });
+        });
+
+        init();
+    </script>
+</body>
+</html>
